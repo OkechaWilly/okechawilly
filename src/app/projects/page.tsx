@@ -149,26 +149,6 @@ export default async function ProjectsPage({
             })}
           </div>
         ) : (
-                    <div className="flex h-full items-center justify-center p-8 text-center">
-                      <span className="display text-3xl">{project.title}</span>
-                    </div>
-                  )}
-                </div>
-                <div className="mt-4 flex items-start justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="eyebrow">{project.project_type || "Selected project"}</p>
-                    <h2 className="display mt-2 text-2xl leading-tight md:text-3xl">{project.title}</h2>
-                    <p className="mt-2 text-xs leading-6 text-[#89847c]">{project.clientName || project.location || "Commission & collaboration"}</p>
-                  </div>
-                  <span aria-hidden="true" className="mt-1 shrink-0 text-[10px] uppercase tracking-[.14em] text-[#89847c]">View</span>
-                </div>
-                {project.summary && (
-                  <p className="mt-3 max-w-md text-sm leading-7 text-[#77736d]">{project.summary}</p>
-                )}
-              </Link>
-            ))}
-          </div>
-        ) : (
           <div className="border-b border-[#dedad2] py-16 md:py-24">
             <p className="eyebrow">No projects in this category yet</p>
             <h2 className="display mt-4 max-w-2xl text-4xl md:text-6xl">More work is being prepared.</h2>
