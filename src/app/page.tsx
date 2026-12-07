@@ -185,20 +185,23 @@ export default async function Home() {
             </div>
             <Link href="/projects" className="inline-flex rounded-full border border-[#242320] px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:bg-[#242320] hover:text-white">Explore projects</Link>
           </div>
-          <div className="space-y-12 md:space-y-16">
-            {selectedProjects.map((project) => (
-              <Link key={project.id} href={"/projects/" + project.slug} className="group grid gap-6 md:grid-cols-[minmax(0,1.35fr)_minmax(260px,.65fr)] md:items-center md:gap-12">
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#e8e5de]">
-                  {project.image && <Image src={project.image} alt={project.title + " — selected project by Okecha Willy"} fill sizes="(min-width:768px) 65vw,100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]"/>}
-                </div>
-                <div className="max-w-lg py-2">
-                  <p className="eyebrow">{project.project_type || "Selected project"}{project.clientName ? " · " + project.clientName : ""}</p>
-                  <h3 className="display mt-4 text-4xl leading-tight transition-colors group-hover:text-[#8e745b] md:text-5xl">{project.title}</h3>
-                  {project.summary && <p className="mt-5 text-sm leading-7 text-[#77736d]">{project.summary}</p>}
-                  <p className="mt-7 inline-flex rounded-full border border-[#dedad2] px-5 py-3 text-[9px] font-semibold uppercase tracking-[.14em] transition-colors group-hover:border-[#9c8062]">View project</p>
-                </div>
-              </Link>
-            ))}
+          <div className="space-y-14 md:space-y-20">
+            {selectedProjects.map((project, index) => {
+              const reversed = index % 2 === 1;
+              return (
+                <Link key={project.id} href={"/projects/" + project.slug} className="group grid gap-6 md:grid-cols-12 md:items-center md:gap-10">
+                  <div className={`relative aspect-[16/10] overflow-hidden bg-[#e8e5de] md:col-span-7 ${reversed ? "md:col-start-6 md:row-start-1" : "md:col-start-1"}`}>
+                    {project.image && <Image src={project.image} alt={project.title + " — selected project by Okecha Willy"} fill sizes="(min-width:768px) 60vw,100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]"/>}
+                  </div>
+                  <div className={`max-w-lg py-2 md:col-span-5 ${reversed ? "md:col-start-1 md:row-start-1 md:pl-4" : "md:col-start-8 md:pl-2"}`}>
+                    <p className="eyebrow">{project.project_type || "Selected project"}{project.clientName ? " · " + project.clientName : ""}</p>
+                    <h3 className="display mt-4 text-4xl leading-tight transition-colors group-hover:text-[#8e745b] md:text-5xl">{project.title}</h3>
+                    {project.summary && <p className="mt-5 text-sm leading-7 text-[#77736d]">{project.summary}</p>}
+                    <p className="mt-7 inline-flex rounded-full border border-[#dedad2] px-5 py-3 text-[9px] font-semibold uppercase tracking-[.14em] transition-colors group-hover:border-[#9c8062]">View project</p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>}
         {(clientData ?? []).length > 0 && <div className="mt-16 border-t border-[#e7e3dc] pt-8 md:mt-20">
