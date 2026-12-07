@@ -107,17 +107,19 @@ export default async function ProjectsPage({
             {visibleProjects.map((project, index) => {
               const position = index % 4;
               const editorialSize = position === 0 || position === 3;
-              const placement = position === 0
-                ? "md:col-span-7"
-                : position === 1
-                  ? "md:col-span-5 md:mt-28"
-                  : position === 2
-                    ? "md:col-span-5"
-                    : "md:col-span-7 md:mt-28";
+              const placement = visibleProjects.length === 1
+                ? "md:col-span-12"
+                : position === 0
+                  ? "md:col-span-7"
+                  : position === 1
+                    ? "md:col-span-5 md:mt-28"
+                    : position === 2
+                      ? "md:col-span-5"
+                      : "md:col-span-7 md:mt-28";
 
               return (
                 <Link key={project.id} href={"/projects/" + project.slug} className={"group block " + placement}>
-                  <div className={"relative overflow-hidden bg-[#e8e5de] " + (editorialSize ? "aspect-[16/10]" : "aspect-[4/3]")}>
+                  <div className={"relative overflow-hidden bg-[#e8e5de] " + (visibleProjects.length === 1 ? "aspect-[16/9]" : editorialSize ? "aspect-[16/10]" : "aspect-[4/3]")}>
                     {project.image ? (
                       <Image
                         src={project.image}
