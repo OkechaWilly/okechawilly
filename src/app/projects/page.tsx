@@ -103,20 +103,52 @@ export default async function ProjectsPage({
         </div>
 
         {visibleProjects.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 md:gap-x-7 md:gap-y-14 lg:grid-cols-3">
-            {visibleProjects.map((project, index) => (
-              <Link key={project.id} href={"/projects/" + project.slug} className="group block">
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#e8e5de]">
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={project.title + " — selected project by Okecha Willy"}
-                      fill
-                      priority={index < 3}
-                      sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.025]"
-                    />
-                  ) : (
+          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 md:grid-cols-12 md:gap-x-8 md:gap-y-20">
+            {visibleProjects.map((project, index) => {
+              const position = index % 4;
+              const editorialSize = position === 0 || position === 3;
+              const placement = position === 0
+                ? "md:col-span-7"
+                : position === 1
+                  ? "md:col-span-5 md:mt-28"
+                  : position === 2
+                    ? "md:col-span-5"
+                    : "md:col-span-7 md:mt-28";
+
+              return (
+                <Link key={project.id} href={"/projects/" + project.slug} className={"group block " + placement}>
+                  <div className={"relative overflow-hidden bg-[#e8e5de] " + (editorialSize ? "aspect-[16/10]" : "aspect-[4/3]")}>
+                    {project.image ? (
+                      <Image
+                        src={project.image}
+                        alt={project.title + " — selected project by Okecha Willy"}
+                        fill
+                        priority={index < 2}
+                        sizes="(min-width:768px) 58vw, (min-width:640px) 50vw, 100vw"
+                        className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.025]"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center p-8 text-center">
+                        <span className="display text-3xl md:text-4xl">{project.title}</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="mt-5 flex items-start justify-between gap-5">
+                    <div className="min-w-0">
+                      <p className="eyebrow">{project.project_type || "Selected project"}</p>
+                      <h2 className="display mt-2 text-2xl leading-tight md:text-3xl">{project.title}</h2>
+                      <p className="mt-2 text-xs leading-6 text-[#89847c]">{project.clientName || project.location || "Commission & collaboration"}</p>
+                    </div>
+                    <span aria-hidden="true" className="mt-1 shrink-0 text-[10px] uppercase tracking-[.14em] text-[#89847c] transition-colors group-hover:text-[#9c8062]">View project</span>
+                  </div>
+                  {project.summary && (
+                    <p className="mt-3 max-w-xl text-sm leading-7 text-[#77736d]">{project.summary}</p>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        ) : (
                     <div className="flex h-full items-center justify-center p-8 text-center">
                       <span className="display text-3xl">{project.title}</span>
                     </div>
