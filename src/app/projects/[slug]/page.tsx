@@ -66,9 +66,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <h1 className="display max-w-5xl text-5xl leading-[.98] md:text-7xl lg:text-[6.5rem]">{project.title}</h1>
           {clientName && <p className="max-w-xs text-sm leading-7 text-[#77736d] md:pb-2">{clientName}</p>}
         </div>
-        <div className="relative mt-8 aspect-[16/10] overflow-hidden bg-[#e8e5de] md:mt-12 md:aspect-[2/1]">
+        <div className="relative mt-8 aspect-[16/10] overflow-hidden bg-[#e8e5de] ring-1 ring-inset ring-[#d9d4ca] md:mt-12 md:aspect-[2/1]">
           {project.cover_image ? (
-            <Image src={imageUrl(project.cover_image)} alt={project.title + " — completed project"} fill priority sizes="100vw" className="object-contain" />
+            <Image src={imageUrl(project.cover_image)} alt={project.title + " — completed project"} fill priority sizes="100vw" className="object-contain p-3 md:p-6" />
           ) : (
             <div className="flex h-full items-center justify-center p-8 text-center"><span className="display text-4xl md:text-6xl">{project.title}</span></div>
           )}
@@ -134,7 +134,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                   <RemoteImage
                     src={imageUrl(src)}
                     alt={project.title + " — project photograph " + (index + 1)}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain p-2 md:p-3"
                   />
                 </figure>
               );
