@@ -79,14 +79,7 @@ export default async function Home() {
     <div>
       <FeaturedArtworkHero artworks={featured} />
 
-      <section className="border-y border-[#e8e5de] py-6">
-        <div className="container flex flex-wrap items-center justify-between gap-4">
-          <p className="eyebrow">A visual practice rooted in curiosity</p>
-          <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#77736d]">Wakiso · Uganda · Working worldwide</p>
-        </div>
-      </section>
-
-      <section className="container py-20 md:py-24">
+      <section className="container border-t border-[#e8e5de] py-20 md:py-24">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <div>
             <p className="eyebrow mb-3">Browse the practice</p>
@@ -100,14 +93,14 @@ export default async function Home() {
           </Link>
         </div>
         {collections.length ? (
-          <div className="grid gap-7 md:grid-cols-3">
-            {collections.map((collection, index) => (
+          <div className={`grid gap-7 ${collections.length === 3 ? "md:grid-cols-3" : collections.length === 2 ? "md:grid-cols-2" : "max-w-xl"}`}>
+            {collections.map((collection) => (
               <Link
                 href={"/collections/" + collection.slug}
                 key={collection.id}
                 className="group"
               >
-                <div className="image-hover relative aspect-[4/5] overflow-hidden bg-[#e7e2d9]">
+                <div className={`image-hover relative overflow-hidden bg-[#e7e2d9] ${collections.length === 3 ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
                   {collection.image ? (
                     <Image
                       src={collection.image}
@@ -121,9 +114,6 @@ export default async function Home() {
                       <span className="serif text-3xl">{collection.title}</span>
                     </div>
                   )}
-                  <span className="absolute bottom-4 left-4 bg-[#f7f6f2]/90 px-3 py-2 text-[9px] uppercase tracking-[.14em]">
-                    Collection 0{index + 1}
-                  </span>
                 </div>
                 <div className="mt-4 flex items-start justify-between gap-4">
                   <div>
@@ -131,7 +121,7 @@ export default async function Home() {
                       {collection.title}
                     </h3>
                     {collection.description && (
-                      <p className="mt-2 max-w-sm text-xs leading-6 text-[#77736d]">
+                      <p className="mt-2 max-w-sm text-sm leading-6 text-[#6b6761]">
                         {collection.description}
                       </p>
                     )}
