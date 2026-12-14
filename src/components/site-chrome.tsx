@@ -78,7 +78,7 @@ export function SiteHeader() {
             onClick={() => setMenuOpen((open) => !open)}
           >
             <span className="max-[359px]:sr-only">{menuOpen ? "Close" : "Menu"}</span>
-            <span aria-hidden="true" className="text-sm">{menuOpen ? "×" : "＋"}</span>
+            <span aria-hidden="true" className="text-sm">{menuOpen ? "×" : "+"}</span>
           </button>
         </div>
       </div>
@@ -135,11 +135,11 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="eyebrow !text-[#c2a17d]">Studio</p>
-          <p className="mt-4 text-sm leading-6 text-[#77736d]">
+          <p className="mt-4 text-sm leading-6 text-[#c2bdb4]">
             Based in Wakiso, Uganda<br />
             Working locally and internationally.
           </p>
-          <p className="mt-8 text-xs text-[#aaa49a]">
+          <p className="mt-8 text-xs text-[#b5b0a7]">
             © {new Date().getFullYear()} Okecha Willy. All rights reserved.
           </p>
         </div>

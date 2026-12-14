@@ -30,8 +30,8 @@ button:disabled { cursor: not-allowed; }
 ::selection { background: #d8c8b5; color: #242320; }
 .serif { font-family: Georgia, "Times New Roman", serif; }
 .eyebrow {
-  font-size: 10px;
-  letter-spacing: .18em;
+  font-size: 11px;
+  letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--muted);
 }

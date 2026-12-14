@@ -41,7 +41,6 @@ export function FeaturedArtworkHero({ artworks }: { artworks: FeaturedArtwork[] 
             <Link href="/artwork" className="inline-flex rounded-full bg-[#242320] px-7 py-4 text-[10px] font-semibold uppercase tracking-[.15em] !text-[#f7f6f2] transition hover:bg-[#9c8062]">Explore artwork</Link>
             <Link href="/about" className="inline-flex rounded-full border border-[#c9c5bc] px-7 py-4 text-[10px] font-semibold uppercase tracking-[.15em] transition hover:border-[#242320]">Meet the artist</Link>
           </div>
-          <div className="mt-16 flex items-center gap-4"><span className="text-[10px] tracking-[.16em] text-[#9c8062]">01</span><span className="h-px w-10 bg-[#d9d4ca]" /><p className="text-[10px] uppercase tracking-[.16em] text-[#aaa49a]">A practice in progress</p></div>
         </div>
         <div className="relative ml-3 mr-3 aspect-[4/4.6] border border-[#d9d2c6] bg-[#e7e2d9] md:ml-0 md:mr-4" />
       </section>
@@ -50,21 +49,16 @@ export function FeaturedArtworkHero({ artworks }: { artworks: FeaturedArtwork[] 
 
   return (
     <section className="container grid items-center gap-12 pb-20 pt-12 md:min-h-[690px] md:grid-cols-[.88fr_1.12fr] md:gap-16 md:py-20">
-      <div className="order-2 md:order-1">
-        <p className="eyebrow mb-7 flex items-center gap-3"><span className="inline-block h-px w-8 bg-[#9c8062]" />Independent artist · Uganda</p>
-        <h1 className="display max-w-[620px] text-[clamp(58px,7vw,100px)]">Art that<br /><em className="text-[#9c8062]">holds</em> a story.</h1>
-        <p className="mt-8 max-w-md text-[15px] leading-7 text-[#77736d]">Exploring identity, spirituality, culture and the human experience through painting and visual storytelling. A growing body of work shaped by observation, memory and curiosity.</p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <Link href="/artwork" className="inline-flex items-center gap-5 bg-[#242320] px-7 py-4 text-[10px] uppercase tracking-[.15em] !text-[#f7f6f2] transition hover:bg-[#9c8062]">Explore artwork <span aria-hidden="true">↗</span></Link>
-          <Link href="/about" className="inline-flex items-center border border-[#c9c5bc] px-7 py-4 text-[10px] uppercase tracking-[.15em] transition hover:border-[#242320]">Meet the artist</Link>
-        </div>
-        <div className="mt-16 flex items-center gap-4">
-          <span className="text-[10px] tracking-[.16em] text-[#9c8062]">{String(activeIndex + 1).padStart(2, "0")}</span>
-          <span className="h-px w-10 bg-[#d9d4ca]" />
-          <p className="text-[10px] uppercase tracking-[.16em] text-[#aaa49a]">A practice in progress</p>
+      <div>
+        <p className="eyebrow mb-5 flex items-center gap-3 md:mb-7"><span className="inline-block h-px w-8 bg-[#9c8062]" />Independent artist · Uganda</p>
+        <h1 className="display max-w-[620px] text-[clamp(48px,7vw,100px)]">Art that<br /><em className="text-[#9c8062]">holds</em> a story.</h1>
+        <p className="mt-6 max-w-md text-[15px] leading-7 text-[#6b6761] md:mt-8">Exploring identity, spirituality, culture and the human experience through painting and visual storytelling. A growing body of work shaped by observation, memory and curiosity.</p>
+        <div className="mt-8 flex flex-wrap gap-3 md:mt-9">
+          <Link href="/artwork" className="inline-flex items-center gap-5 bg-[#242320] px-7 py-4 text-[11px] uppercase tracking-[.14em] !text-[#f7f6f2] transition hover:bg-[#9c8062]">Explore artwork <span aria-hidden="true">↗</span></Link>
+          <Link href="/shop" className="inline-flex items-center border border-[#c9c5bc] px-7 py-4 text-[11px] uppercase tracking-[.14em] transition hover:border-[#242320]">Visit the shop</Link>
         </div>
       </div>
-      <div className="order-1 md:order-2">
+      <div>
         <div className="relative ml-3 mr-3 md:ml-0 md:mr-4">
           <div className="absolute -right-3 -top-3 h-full w-full border border-[#d9d2c6]" />
           <div className="image-hover relative aspect-[4/4.6] overflow-hidden bg-[#e7e2d9]">
@@ -87,7 +81,7 @@ export function FeaturedArtworkHero({ artworks }: { artworks: FeaturedArtwork[] 
               <Link href={"/artwork/" + activeArtwork.slug} className="serif mt-1 block text-xl hover:text-[#9c8062]">{activeArtwork.title}</Link>
             </motion.div>
           </AnimatePresence>
-          <span className="absolute -bottom-10 right-0 text-[9px] uppercase tracking-[.16em] text-[#aaa49a]">Okecha Willy · Studio archive</span>
+          <span className="absolute -bottom-10 right-0 text-[10px] uppercase tracking-[.14em] text-[#77736d]">Okecha Willy · Studio archive</span>
         </div>
         {count > 1 && (
           <div className="mt-16 flex items-center justify-end gap-2" aria-label="Featured artwork controls">

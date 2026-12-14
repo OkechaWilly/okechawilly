@@ -64,7 +64,7 @@ export default function CollectorFAQ() {
                     <span className="pt-1 text-[10px] tracking-[.14em] text-[#9c8062]">0{index + 1}</span>
                     <span className="display text-xl md:text-2xl">{item.question}</span>
                   </span>
-                  <span aria-hidden="true" className="pt-1 text-lg text-[#9c8062] transition-transform group-open:rotate-45">＋</span>
+                  <span aria-hidden="true" className="pt-1 text-lg text-[#9c8062] transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="ml-9 mt-4 max-w-2xl text-sm leading-7 text-[#77736d]">{item.answer}</p>
               </details>
