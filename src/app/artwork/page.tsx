@@ -1,7 +1,6 @@
 import { ArtworkGallery, type PublicArtwork } from "@/components/artwork-gallery";
 import { createClient } from "@/lib/supabase/server";
 import { pageMetadata } from "@/lib/site";
-import ShopPageBanner from "@/components/shop-page-banner";
 
 export const metadata = pageMetadata({
   title: "Artwork",
@@ -29,20 +28,23 @@ export default async function Artwork() {
   });
 
   return (
-    <>
-      <ShopPageBanner
-        eyebrow="The portfolio"
-        title="Artwork"
-        description="A selection of paintings, visual studies and ongoing explorations. This archive brings together finished works and ideas in progress."
-        aside={"Original works & visual studies\nFrom the studio in Uganda"}
-      />
-      <main className="container py-16 md:py-20">
-      {error ? (
-        <p className="mt-10 border border-[#d9b7a9] bg-[#fbf2ee] p-5 text-sm text-[#8b4937]">
-          The artwork catalogue is temporarily unavailable. Please check back shortly.
+    <main className="container pb-20 pt-14 md:pb-28 md:pt-20">
+      <header className="max-w-2xl">
+        <h1 className="display text-5xl md:text-6xl lg:text-7xl">Artwork</h1>
+        <p className="mt-5 text-sm leading-7 text-[#77736d]">
+          Paintings, visual studies and ongoing explorations from the studio.
         </p>
-      ) : <ArtworkGallery artworks={artworks} />}
-      </main>
-    </>
+      </header>
+
+      <div className="mt-12 md:mt-16">
+        {error ? (
+          <p className="border border-[#d9b7a9] bg-[#fbf2ee] p-5 text-sm text-[#8b4937]">
+            The artwork catalogue is temporarily unavailable. Please check back shortly.
+          </p>
+        ) : (
+          <ArtworkGallery artworks={artworks} />
+        )}
+      </div>
+    </main>
   );
 }

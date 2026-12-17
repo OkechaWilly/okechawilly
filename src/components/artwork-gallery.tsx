@@ -21,7 +21,7 @@ type StatusFilter = "all" | "available" | "sold";
 
 export function ArtworkGallery({ artworks }: { artworks: PublicArtwork[] }) {
   const [activeStatus, setActiveStatus] = useState<StatusFilter>("all");
-  const [activeCategory, setActiveCategory] = useState("All categories");
+  const [activeCategory, setActiveCategory] = useState("All");
 
   const statusArtworks = useMemo(() => artworks.filter((artwork) => {
     const status = artwork.status.trim().toLowerCase().replaceAll("_", " ");
@@ -32,7 +32,7 @@ export function ArtworkGallery({ artworks }: { artworks: PublicArtwork[] }) {
 
   const categories = useMemo(
     () => [
-      "All categories",
+      "All",
       ...Array.from(new Set(
         statusArtworks.map((artwork) => artwork.category?.trim())
           .filter((value): value is string => Boolean(value)),
@@ -42,79 +42,67 @@ export function ArtworkGallery({ artworks }: { artworks: PublicArtwork[] }) {
   );
 
   const visibleArtworks = useMemo(
-    () => activeCategory === "All categories"
+    () => activeCategory === "All"
       ? statusArtworks
       : statusArtworks.filter((artwork) => artwork.category?.trim() === activeCategory),
     [activeCategory, statusArtworks],
   );
 
   const statusOptions: { value: StatusFilter; label: string }[] = [
-    { value: "all", label: "All works" },
+    { value: "all", label: "All" },
     { value: "available", label: "Available" },
-    { value: "sold", label: "Sold archive" },
+    { value: "sold", label: "Sold" },
   ];
 
   return (
     <>
-      <div className="mt-10 border-y border-[#e7e3dc] py-4 md:py-5">
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2" aria-label="Filter artwork by availability">
-              {statusOptions.map((option) => {
-                const count = option.value === "all"
-                  ? artworks.length
-                  : artworks.filter((artwork) => artwork.status.trim().toLowerCase().replaceAll("_", " ") === option.value).length;
-                return (
-                  <button
-                    key={option.value}
-                    type="button"
-                    onClick={() => { setActiveStatus(option.value); setActiveCategory("All categories"); }}
-                    aria-pressed={activeStatus === option.value}
-                    className={`border px-4 py-2.5 text-[10px] uppercase tracking-[.12em] transition-colors ${
-                      activeStatus === option.value
-                        ? "border-[#242320] bg-[#242320] text-[#f7f6f2]"
-                        : "border-[#d9d5cc] text-[#77736d] hover:border-[#9c8062] hover:text-[#242320]"
-                    }`}
-                  >
-                    {option.label}<span className="ml-2 opacity-60">{count}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <p className="text-[10px] uppercase tracking-[.13em] text-[#8a857c]" aria-live="polite">
-              {visibleArtworks.length} {visibleArtworks.length === 1 ? "work" : "works"}
-            </p>
+      <div className="flex flex-col gap-4 border-b border-[#e7e3dc] pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-1" aria-label="Filter by availability">
+            {statusOptions.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => { setActiveStatus(option.value); setActiveCategory("All"); }}
+                aria-pressed={activeStatus === option.value}
+                className={`px-3 py-2 text-[11px] tracking-wide transition-colors ${
+                  activeStatus === option.value
+                    ? "text-[#242320]"
+                    : "text-[#8a857c] hover:text-[#242320]"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
           </div>
-
-          {categories.length > 1 && (
-            <div className="flex flex-wrap gap-2 border-t border-[#eeeae3] pt-4" aria-label="Filter artwork by category">
-              {categories.map((category) => {
-                const count = category === "All categories"
-                  ? statusArtworks.length
-                  : statusArtworks.filter((artwork) => artwork.category?.trim() === category).length;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setActiveCategory(category)}
-                    aria-pressed={activeCategory === category}
-                    className={`rounded-full border px-3.5 py-2 text-[9px] uppercase tracking-[.11em] transition-colors ${
-                      activeCategory === category
-                        ? "border-[#c9b59e] bg-[#eee9e1] text-[#514b43]"
-                        : "border-transparent text-[#8a857c] hover:border-[#d9d5cc] hover:text-[#242320]"
-                    }`}
-                  >
-                    {category}<span className="ml-2 opacity-60">{count}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          <p className="text-[11px] text-[#8a857c]" aria-live="polite">
+            {visibleArtworks.length}
+          </p>
         </div>
+
+        {categories.length > 1 && (
+          <div className="flex flex-wrap gap-1" aria-label="Filter by category">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActiveCategory(category)}
+                aria-pressed={activeCategory === category}
+                className={`px-3 py-1.5 text-[11px] tracking-wide transition-colors ${
+                  activeCategory === category
+                    ? "text-[#242320]"
+                    : "text-[#8a857c] hover:text-[#242320]"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {visibleArtworks.length ? (
-        <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
+        <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {visibleArtworks.map((artwork) => {
             const primaryImage = [...artwork.artwork_images].sort(
               (a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order,
@@ -125,8 +113,8 @@ export function ArtworkGallery({ artworks }: { artworks: PublicArtwork[] }) {
                 item={{
                   slug: artwork.slug,
                   title: artwork.title,
-                  year: artwork.year?.toString() ?? "Undated",
-                  medium: artwork.medium ?? "Medium not specified",
+                  year: artwork.year?.toString() ?? "",
+                  medium: artwork.medium ?? "",
                   image: artwork.image,
                   imageAlt: primaryImage?.alt_text || artwork.title,
                   status: artwork.status,
@@ -137,27 +125,19 @@ export function ArtworkGallery({ artworks }: { artworks: PublicArtwork[] }) {
           })}
         </div>
       ) : (
-        <div className="mt-10 border border-dashed border-[#cfcac0] px-6 py-20 text-center">
-          <p className="eyebrow">{activeStatus === "sold" ? "Sold archive" : "The portfolio"}</p>
-          <p className="display mt-4 text-3xl">
+        <div className="mt-16 py-16 text-center">
+          <p className="serif text-2xl text-[#77736d]">
             {activeStatus === "sold"
-              ? "No sold works in the archive yet."
+              ? "No sold works yet."
               : activeStatus === "available"
                 ? "No available works at the moment."
-                : "The collection is taking shape."}
+                : "Works will appear here as they are published."}
           </p>
-          <p className="mx-auto mt-3 max-w-sm text-xs leading-6 text-[#89847c]">
-            {activeStatus === "sold"
-              ? "Works marked as sold will remain here as part of the artist’s public portfolio."
-              : activeStatus === "available"
-                ? "Check back as new works become available."
-                : "Published artworks will appear here as they are added to the public archive."}
-          </p>
-          {(activeStatus !== "all" || activeCategory !== "All categories") && (
+          {(activeStatus !== "all" || activeCategory !== "All") && (
             <button
               type="button"
-              onClick={() => { setActiveStatus("all"); setActiveCategory("All categories"); }}
-              className="mt-6 border-b border-[#9c8062] pb-1 text-[10px] uppercase tracking-[.14em]"
+              onClick={() => { setActiveStatus("all"); setActiveCategory("All"); }}
+              className="mt-6 text-[11px] tracking-wide text-[#9c8062] hover:text-[#242320]"
             >
               View all works
             </button>

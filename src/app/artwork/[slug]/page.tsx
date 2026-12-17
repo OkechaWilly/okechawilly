@@ -85,17 +85,15 @@ export default async function ArtworkDetail({
   const status = String(artwork.status || "available").replaceAll("_", " ");
   const isAvailable = status.toLowerCase() === "available";
   const dimensionParts = [
-    artwork.width_cm ? `${artwork.width_cm} W` : null,
-    artwork.height_cm ? `${artwork.height_cm} H` : null,
-    artwork.depth_cm ? `${artwork.depth_cm} D` : null,
+    artwork.width_cm ? `${artwork.width_cm}` : null,
+    artwork.height_cm ? `${artwork.height_cm}` : null,
+    artwork.depth_cm ? `${artwork.depth_cm}` : null,
   ].filter(Boolean);
   const dimensions = dimensionParts.length
     ? `${dimensionParts.join(" × ")} cm`
     : null;
-  const hasArtworkDetails = Boolean(artwork.medium || dimensions);
 
   const onlyPrints = linkedProducts.length > 0 && linkedProducts.every((product) => PRINT_TYPES.includes(product.product_type));
-
   const enquirySubject = encodeURIComponent(`Enquiry about “${artwork.title}”`);
 
   const dimensionValue = (value: number | string) => ({ "@type": "QuantitativeValue", value: Number(value), unitCode: "CMT" });
@@ -114,111 +112,67 @@ export default async function ArtworkDetail({
     ...(artwork.depth_cm ? { depth: dimensionValue(artwork.depth_cm) } : {}),
   };
 
+  const metaLine = [artwork.medium, dimensions, artwork.year].filter(Boolean).join(" · ");
+
   return (
     <main className="container pb-20 pt-10 md:pb-28 md:pt-14">
       <JsonLd data={artworkSchema} />
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e8e5de] pb-5">
-        <Link
-          href="/artwork"
-          className="eyebrow inline-flex items-center gap-3 transition-colors hover:text-[#9c8062]"
-        >
-          <span aria-hidden="true">←</span> Back to the portfolio
-        </Link>
-        <p className="text-[9px] uppercase tracking-[.16em] text-[#aaa49a]">
-          Okecha Willy · Artwork archive
-        </p>
-      </div>
 
-      <div className="grid gap-12 pt-9 md:grid-cols-[1.15fr_.85fr] md:gap-16 lg:gap-20">
+      <Link
+        href="/artwork"
+        className="inline-flex text-[11px] tracking-wide text-[#8a857c] transition hover:text-[#242320]"
+      >
+        ← Artwork
+      </Link>
+
+      <div className="mt-8 grid gap-12 md:grid-cols-[1.2fr_.8fr] md:gap-16 lg:gap-20">
         <div className="min-w-0">
           <ArtworkImageGallery images={images} title={artwork.title} />
-          {images.length > 0 && (
-            <p className="mt-5 text-[10px] leading-5 text-[#9b968d]">
-              Images are presented as a visual record of the original work. Colours may vary slightly between screens.
-            </p>
-          )}
         </div>
 
         <aside className="md:sticky md:top-24 md:self-start">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="eyebrow">{artwork.category || "Original artwork"}</p>
-            <span className="h-px w-7 bg-[#c9b59e]" />
-            <p className="text-[9px] uppercase tracking-[.14em] text-[#8a857c]">
-              {status}
-            </p>
-          </div>
-
-          <h1 className="display mt-5 text-5xl leading-[1.02] md:text-6xl lg:text-7xl">
+          <h1 className="display text-4xl leading-[1.05] md:text-5xl lg:text-6xl">
             {artwork.title}
           </h1>
 
-          {artwork.year && (
-            <p className="mt-4 text-xs tracking-[.08em] text-[#8a857c]">
-              Created {artwork.year}
-            </p>
+          {metaLine && (
+            <p className="mt-4 text-[13px] text-[#8a857c]">{metaLine}</p>
           )}
 
-          {hasArtworkDetails && (
-            <div className="mt-8 border-y border-[#e8e5de] py-5">
-              <dl className="space-y-3.5 text-xs">
-                {artwork.medium && (
-                  <div className="flex items-start justify-between gap-6">
-                    <dt className="text-[#8a857c]">Medium</dt>
-                    <dd className="max-w-[65%] text-right">{artwork.medium}</dd>
-                  </div>
-                )}
-                {dimensions && (
-                  <div className="flex items-start justify-between gap-6">
-                    <dt className="text-[#8a857c]">Dimensions</dt>
-                    <dd className="text-right">{dimensions}</dd>
-                  </div>
-                )}
-              </dl>
-            </div>
+          {status.toLowerCase() !== "available" && (
+            <p className="mt-3 text-[11px] uppercase tracking-[.12em] text-[#8a857c]">
+              {status}
+            </p>
           )}
 
           {artwork.description && (
-            <div className="mt-8">
-              <p className="eyebrow mb-3">About the work</p>
-              <p className="whitespace-pre-line text-sm leading-7 text-[#68645e]">
-                {artwork.description}
-              </p>
-            </div>
+            <p className="mt-8 whitespace-pre-line text-sm leading-7 text-[#68645e]">
+              {artwork.description}
+            </p>
           )}
 
           {artwork.story && (
-            <div className="mt-8 border-l border-[#c9b59e] pl-5">
-              <p className="eyebrow mb-3">Artist’s notes</p>
-              <div className="whitespace-pre-line text-sm leading-7 text-[#68645e]">
-                {artwork.story}
-              </div>
-            </div>
+            <p className="mt-6 whitespace-pre-line text-sm leading-7 text-[#68645e]">
+              {artwork.story}
+            </p>
           )}
 
-          <div className="mt-10 space-y-4">
+          <div className="mt-10">
             <Link
               href={`/contact?subject=${enquirySubject}`}
-              className="flex w-full items-center justify-between bg-[#242320] px-6 py-5 text-[10px] uppercase tracking-[.15em] !text-[#f7f6f2] transition hover:bg-[#9c8062]"
+              className="inline-flex bg-[#242320] px-6 py-4 text-[11px] uppercase tracking-[.14em] !text-[#f7f6f2] transition hover:bg-[#9c8062]"
             >
-              <span>{isAvailable ? "Enquire about this work" : "Ask about this work"}</span>
-              <span aria-hidden="true">↗</span>
+              {isAvailable ? "Enquire" : "Ask about this work"}
             </Link>
-            <p className="text-[10px] leading-5 text-[#9b968d]">
-              {isAvailable
-                ? "Interested in this piece? Get in touch for availability, pricing and delivery details."
-                : "This work may no longer be available. Contact the studio for details or to discuss a similar commission."}
-            </p>
           </div>
 
-          <div className="mt-12 border-t border-[#e8e5de] pt-5">
-            <p className="eyebrow">The artist</p>
-            <p className="serif mt-2 text-2xl">Okecha Willy</p>
-            <p className="mt-2 text-xs text-[#8a857c]">Wakiso, Uganda</p>
+          <div className="mt-12 border-t border-[#e8e5de] pt-6">
+            <p className="serif text-xl">Okecha Willy</p>
             <Link
               href="/about"
-              className="mt-5 inline-flex items-center gap-3 border-b border-[#c9c5bc] pb-2 text-[9px] uppercase tracking-[.15em] transition hover:border-[#9c8062] hover:text-[#9c8062]"
+              className="mt-3 inline-block text-[11px] tracking-wide text-[#8a857c] transition hover:text-[#242320]"
             >
-              Discover the artist <span>↗</span>
+              About the artist
             </Link>
           </div>
         </aside>
@@ -226,41 +180,38 @@ export default async function ArtworkDetail({
 
       {linkedProducts.length > 0 && (
         <section className="mt-20 border-t border-[#e8e5de] pt-12">
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow">{onlyPrints ? "Prints of this work" : "More ways to collect"}</p>
-              <h2 className="display mt-3 text-4xl md:text-5xl">{onlyPrints ? "Collect this work as a print." : "Take this work home."}</h2>
-            </div>
-            <p className="max-w-sm text-sm leading-7 text-[#77736d]">{onlyPrints ? "Open the listing to choose from the available formats and see their prices." : "Explore available editions and objects created from this original work."}</p>
-          </div>
-          <div className="mt-9 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="display text-3xl md:text-4xl">
+            {onlyPrints ? "Prints" : "Related works"}
+          </h2>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {linkedProducts.map((product) => (
               <Link key={product.id} href={`/shop/${product.slug}`} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#e7e2d9]">
                   {product.image ? (
-                    <Image src={product.image} alt={product.imageAlt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain p-6 transition duration-500 group-hover:scale-[1.025]" />
+                    <Image src={product.image} alt={product.imageAlt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain p-6 transition duration-500 group-hover:scale-[1.02]" />
                   ) : images[0]?.url ? (
-                    <Image src={images[0].url} alt={images[0].alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain p-6 transition duration-500 group-hover:scale-[1.025]" />
+                    <Image src={images[0].url} alt={images[0].alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain p-6 transition duration-500 group-hover:scale-[1.02]" />
                   ) : null}
                 </div>
-                <p className="eyebrow mt-4">{PRODUCT_TYPE_LABELS[product.product_type] || "Studio product"}</p>
-                <div className="mt-2 flex items-center justify-between gap-3">
-                  <h3 className="display text-2xl">{product.title}</h3>
-                  <span className="text-xs text-[#77736d]">{product.priceLabel}</span>
+                <p className="mt-4 text-[11px] tracking-wide text-[#8a857c]">
+                  {PRODUCT_TYPE_LABELS[product.product_type] || "Studio product"}
+                </p>
+                <div className="mt-1 flex items-baseline justify-between gap-3">
+                  <h3 className="serif text-xl">{product.title}</h3>
+                  <span className="text-[12px] text-[#77736d]">{product.priceLabel}</span>
                 </div>
-                <span className="mt-3 inline-block border-b border-[#c9c5bc] pb-1 text-[9px] uppercase tracking-[.14em] transition-colors group-hover:border-[#9c8062] group-hover:text-[#9c8062]">{PRINT_TYPES.includes(product.product_type) ? "Choose a format ↗" : "View details ↗"}</span>
               </Link>
             ))}
           </div>
         </section>
       )}
 
-      <div className="mt-20 border-t border-[#e8e5de] pt-7">
+      <div className="mt-16 border-t border-[#e8e5de] pt-6">
         <Link
           href="/artwork"
-          className="inline-flex items-center gap-4 text-[10px] uppercase tracking-[.15em] transition hover:text-[#9c8062]"
+          className="text-[11px] tracking-wide text-[#8a857c] transition hover:text-[#242320]"
         >
-          <span>←</span> Continue exploring the portfolio
+          ← Back to artwork
         </Link>
       </div>
     </main>

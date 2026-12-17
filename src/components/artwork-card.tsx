@@ -34,23 +34,23 @@ export function ArtworkCard({ item }: { item: ArtworkCardItem }) {
           </div>
         )}
         {showStatus && (
-          <span className="absolute left-3 top-3 border border-[#e8e5de]/80 bg-[#f7f6f2]/96 px-2.5 py-1.5 text-[9px] font-medium uppercase tracking-[.14em] text-[#514b43] backdrop-blur-[2px]">
+          <span className="absolute left-3 top-3 bg-[#f7f6f2]/95 px-2.5 py-1.5 text-[9px] uppercase tracking-[.12em] text-[#514b43]">
             {status}
           </span>
         )}
-        <div className="pointer-events-none absolute inset-0 bg-[#171613]/0 transition-colors duration-500 group-hover:bg-[#171613]/08" />
       </div>
       <div className="pt-4">
-        {item.category && (
-          <p className="eyebrow mb-1.5">{item.category}</p>
-        )}
-        <h3 className="serif text-[21px] leading-snug transition-colors duration-300 group-hover:text-[#9c8062]">
+        <h3 className="serif text-[20px] leading-snug transition-colors duration-300 group-hover:text-[#9c8062]">
           {item.title}
         </h3>
-        <p className="mt-1.5 text-[11px] tracking-wide text-[#77736d]">
-          {item.medium}
-          <span className="mx-1.5 text-[#c9c5bc]">·</span>
+        <p className="mt-1.5 text-[12px] text-[#8a857c]">
           {item.year}
+          {item.medium && item.medium !== "Medium not specified" && (
+            <>
+              <span className="mx-1.5 text-[#c9c5bc]">·</span>
+              {item.medium}
+            </>
+          )}
         </p>
       </div>
     </Link>
