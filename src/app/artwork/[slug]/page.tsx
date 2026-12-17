@@ -94,7 +94,6 @@ export default async function ArtworkDetail({
     : null;
   const hasArtworkDetails = Boolean(artwork.medium || dimensions);
 
-  // "Collect this work as a print" when everything linked is a print; otherwise the wider wording.
   const onlyPrints = linkedProducts.length > 0 && linkedProducts.every((product) => PRINT_TYPES.includes(product.product_type));
 
   const enquirySubject = encodeURIComponent(`Enquiry about “${artwork.title}”`);
@@ -130,7 +129,7 @@ export default async function ArtworkDetail({
         </p>
       </div>
 
-      <div className="grid gap-12 pt-9 md:grid-cols-[1.12fr_.88fr] md:gap-16 lg:gap-20">
+      <div className="grid gap-12 pt-9 md:grid-cols-[1.15fr_.85fr] md:gap-16 lg:gap-20">
         <div className="min-w-0">
           <ArtworkImageGallery images={images} title={artwork.title} />
           {images.length > 0 && (
@@ -154,33 +153,14 @@ export default async function ArtworkDetail({
           </h1>
 
           {artwork.year && (
-            <p className="mt-5 text-xs tracking-[.08em] text-[#8a857c]">
+            <p className="mt-4 text-xs tracking-[.08em] text-[#8a857c]">
               Created {artwork.year}
             </p>
           )}
 
-          {artwork.description && (
-            <div className="mt-9">
-              <p className="eyebrow mb-3">About the work</p>
-              <p className="whitespace-pre-line text-sm leading-7 text-[#68645e]">
-                {artwork.description}
-              </p>
-            </div>
-          )}
-
-          {artwork.story && (
-            <div className="mt-8 border-l border-[#c9b59e] pl-5">
-              <p className="eyebrow mb-3">Artist’s notes</p>
-              <div className="whitespace-pre-line text-sm leading-7 text-[#68645e]">
-                {artwork.story}
-              </div>
-            </div>
-          )}
-
           {hasArtworkDetails && (
-            <div className="my-9 border-y border-[#e8e5de] py-5">
-              <p className="eyebrow mb-4">Artwork details</p>
-              <dl className="space-y-4 text-xs">
+            <div className="mt-8 border-y border-[#e8e5de] py-5">
+              <dl className="space-y-3.5 text-xs">
                 {artwork.medium && (
                   <div className="flex items-start justify-between gap-6">
                     <dt className="text-[#8a857c]">Medium</dt>
@@ -197,7 +177,25 @@ export default async function ArtworkDetail({
             </div>
           )}
 
-          <div className="space-y-4">
+          {artwork.description && (
+            <div className="mt-8">
+              <p className="eyebrow mb-3">About the work</p>
+              <p className="whitespace-pre-line text-sm leading-7 text-[#68645e]">
+                {artwork.description}
+              </p>
+            </div>
+          )}
+
+          {artwork.story && (
+            <div className="mt-8 border-l border-[#c9b59e] pl-5">
+              <p className="eyebrow mb-3">Artist’s notes</p>
+              <div className="whitespace-pre-line text-sm leading-7 text-[#68645e]">
+                {artwork.story}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-10 space-y-4">
             <Link
               href={`/contact?subject=${enquirySubject}`}
               className="flex w-full items-center justify-between bg-[#242320] px-6 py-5 text-[10px] uppercase tracking-[.15em] !text-[#f7f6f2] transition hover:bg-[#9c8062]"

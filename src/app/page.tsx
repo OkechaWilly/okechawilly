@@ -5,7 +5,6 @@ import { ArtworkCard } from "@/components/artwork-card";
 import Image from "next/image";
 import { FeaturedArtworkHero } from "@/components/featured-artwork-hero";
 
-// Home keeps the site-wide title and description; it only needs to state its own address.
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
@@ -79,28 +78,28 @@ export default async function Home() {
     <div>
       <FeaturedArtworkHero artworks={featured} />
 
-      <section className="border-y border-[#e8e5de] py-6">
+      <section className="border-y border-[#e8e5de] py-5 md:py-6">
         <div className="container flex flex-wrap items-center justify-between gap-4">
           <p className="eyebrow">A visual practice rooted in curiosity</p>
           <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#77736d]">Wakiso · Uganda · Working worldwide</p>
         </div>
       </section>
 
-      <section className="container py-20 md:py-24">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+      <section className="container py-16 md:py-20">
+        <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
           <div>
             <p className="eyebrow mb-3">Browse the practice</p>
             <h2 className="display text-5xl md:text-6xl">Explore collections</h2>
           </div>
           <Link
             href="/collections"
-            className="inline-flex rounded-full border border-[#242320] px-5 py-3 text-[9px] font-semibold uppercase tracking-[.14em] transition-colors hover:bg-[#242320] hover:text-white"
+            className="inline-flex border-b border-[#c9c5bc] pb-1 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:border-[#9c8062] hover:text-[#9c8062]"
           >
             All collections
           </Link>
         </div>
         {collections.length ? (
-          <div className="grid gap-7 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3 md:gap-7">
             {collections.map((collection, index) => (
               <Link
                 href={"/collections/" + collection.slug}
@@ -121,22 +120,19 @@ export default async function Home() {
                       <span className="serif text-3xl">{collection.title}</span>
                     </div>
                   )}
-                  <span className="absolute bottom-4 left-4 bg-[#f7f6f2]/90 px-3 py-2 text-[9px] uppercase tracking-[.14em]">
+                  <span className="absolute bottom-4 left-4 bg-[#f7f6f2]/92 px-3 py-2 text-[9px] uppercase tracking-[.14em]">
                     Collection 0{index + 1}
                   </span>
                 </div>
-                <div className="mt-4 flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="serif text-2xl transition-colors group-hover:text-[#9c8062]">
-                      {collection.title}
-                    </h3>
-                    {collection.description && (
-                      <p className="mt-2 max-w-sm text-xs leading-6 text-[#77736d]">
-                        {collection.description}
-                      </p>
-                    )}
-                  </div>
-                  
+                <div className="mt-4">
+                  <h3 className="serif text-2xl transition-colors group-hover:text-[#9c8062]">
+                    {collection.title}
+                  </h3>
+                  {collection.description && (
+                    <p className="mt-2 max-w-sm text-xs leading-6 text-[#77736d]">
+                      {collection.description}
+                    </p>
+                  )}
                 </div>
               </Link>
             ))}
@@ -148,22 +144,22 @@ export default async function Home() {
         )}
       </section>
 
-      <section className="bg-[#eeece6] py-20 md:py-24">
+      <section className="bg-[#eeece6] py-16 md:py-20">
         <div className="container">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+          <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
             <div>
               <p className="eyebrow mb-3">A selection from the portfolio</p>
               <h2 className="display text-5xl md:text-6xl">Selected works</h2>
             </div>
             <Link
               href="/artwork"
-              className="inline-flex rounded-full border border-[#242320] px-5 py-3 text-[9px] font-semibold uppercase tracking-[.14em] transition-colors hover:bg-[#242320] hover:text-white"
+              className="inline-flex border-b border-[#c9c5bc] pb-1 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:border-[#9c8062] hover:text-[#9c8062]"
             >
               View all works
             </Link>
           </div>
           {selectedWorks.length ? (
-            <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
               {selectedWorks.map((artwork) => (
                 <ArtworkCard key={artwork.slug} item={artwork} />
               ))}
@@ -176,16 +172,16 @@ export default async function Home() {
         </div>
       </section>
 
-      {(selectedProjects.length > 0 || (clientData ?? []).length > 0) && <section className="container py-20 md:py-24">
+      {(selectedProjects.length > 0 || (clientData ?? []).length > 0) && <section className="container py-16 md:py-20">
         {selectedProjects.length > 0 && <div>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+          <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
             <div>
               <p className="eyebrow mb-3">Commissions & collaborations</p>
               <h2 className="display text-5xl md:text-6xl">Selected projects</h2>
             </div>
-            <Link href="/projects" className="inline-flex rounded-full border border-[#242320] px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:bg-[#242320] hover:text-white">Explore projects</Link>
+            <Link href="/projects" className="inline-flex border-b border-[#c9c5bc] pb-1 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:border-[#9c8062] hover:text-[#9c8062]">Explore projects</Link>
           </div>
-          <div className="space-y-14 md:space-y-20">
+          <div className="space-y-14 md:space-y-18">
             {selectedProjects.map((project, index) => {
               const reversed = index % 2 === 1;
               return (
@@ -197,14 +193,14 @@ export default async function Home() {
                     <p className="eyebrow">{project.project_type || "Selected project"}{project.clientName ? " · " + project.clientName : ""}</p>
                     <h3 className="display mt-4 text-4xl leading-tight transition-colors group-hover:text-[#8e745b] md:text-5xl">{project.title}</h3>
                     {project.summary && <p className="mt-5 text-sm leading-7 text-[#77736d]">{project.summary}</p>}
-                    <p className="mt-7 inline-flex rounded-full border border-[#dedad2] px-5 py-3 text-[9px] font-semibold uppercase tracking-[.14em] transition-colors group-hover:border-[#9c8062]">View project</p>
+                    <p className="mt-7 inline-flex border-b border-[#dedad2] pb-1 text-[9px] font-semibold uppercase tracking-[.14em] transition-colors group-hover:border-[#9c8062]">View project</p>
                   </div>
                 </Link>
               );
             })}
           </div>
         </div>}
-        {(clientData ?? []).length > 0 && <div className="mt-16 border-t border-[#e7e3dc] pt-8 md:mt-20">
+        {(clientData ?? []).length > 0 && <div className="mt-14 border-t border-[#e7e3dc] pt-8 md:mt-16">
           <p className="eyebrow">Selected clients & collaborators</p>
           <div className="mt-7 flex flex-wrap items-center justify-start gap-x-12 gap-y-8 md:gap-x-16">
             {(clientData ?? []).map(client => (
@@ -217,7 +213,7 @@ export default async function Home() {
           </div>
         </div>}
       </section>}
-      <section className="container grid gap-12 py-20 md:grid-cols-2 md:items-center md:py-24">
+      <section className="container grid gap-12 py-16 md:grid-cols-2 md:items-center md:py-20">
         <div className="relative flex aspect-[4/4.2] items-end overflow-hidden bg-[#e9e5dc] p-8 md:p-12">
           {aboutArtwork?.image && (
             <Image
@@ -255,14 +251,14 @@ export default async function Home() {
           </p>
           <Link
             href="/about"
-            className="mt-8 inline-flex rounded-full border border-[#242320] px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:bg-[#242320] hover:text-white"
+            className="mt-8 inline-flex border-b border-[#242320] pb-1 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:border-[#9c8062] hover:text-[#9c8062]"
           >
             Read my story
           </Link>
         </div>
       </section>
 
-      <section className="container pb-20 md:pb-24">
+      <section className="container pb-16 md:pb-20">
         <div className="relative overflow-hidden bg-[#242320] px-8 py-16 text-center text-[#f7f6f2] md:px-20 md:py-20">
           <span className="absolute left-8 top-8 h-10 w-10 border-l border-t border-[#766a5c]" />
           <span className="absolute bottom-8 right-8 h-10 w-10 border-b border-r border-[#766a5c]" />
