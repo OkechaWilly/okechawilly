@@ -34,23 +34,24 @@ export function ArtworkCard({ item }: { item: ArtworkCardItem }) {
           </div>
         )}
         {showStatus && (
-          <span className="absolute left-3 top-3 bg-[#f7f6f2]/95 px-3 py-2 text-[9px] uppercase tracking-[.14em] text-[#514b43]">
+          <span className="absolute left-3 top-3 border border-[#e8e5de]/80 bg-[#f7f6f2]/96 px-2.5 py-1.5 text-[9px] font-medium uppercase tracking-[.14em] text-[#514b43] backdrop-blur-[2px]">
             {status}
           </span>
         )}
+        <div className="pointer-events-none absolute inset-0 bg-[#171613]/0 transition-colors duration-500 group-hover:bg-[#171613]/08" />
       </div>
-      <div className="flex items-start justify-between gap-4 pt-4">
-        <div className="min-w-0">
-          {item.category && (
-            <p className="eyebrow mb-2">{item.category}</p>
-          )}
-          <h3 className="serif text-[22px] leading-tight transition-colors group-hover:text-[#9c8062]">
-            {item.title}
-          </h3>
-          <p className="mt-2 text-[11px] text-[#77736d]">
-            {item.medium} <span className="px-1">·</span> {item.year}
-          </p>
-        </div>
+      <div className="pt-4">
+        {item.category && (
+          <p className="eyebrow mb-1.5">{item.category}</p>
+        )}
+        <h3 className="serif text-[21px] leading-snug transition-colors duration-300 group-hover:text-[#9c8062]">
+          {item.title}
+        </h3>
+        <p className="mt-1.5 text-[11px] tracking-wide text-[#77736d]">
+          {item.medium}
+          <span className="mx-1.5 text-[#c9c5bc]">·</span>
+          {item.year}
+        </p>
       </div>
     </Link>
   );

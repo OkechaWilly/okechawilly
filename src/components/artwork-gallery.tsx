@@ -56,8 +56,8 @@ export function ArtworkGallery({ artworks }: { artworks: PublicArtwork[] }) {
 
   return (
     <>
-      <div className="mt-12 border-y border-[#e7e3dc] py-5">
-        <div className="flex flex-col gap-5">
+      <div className="mt-10 border-y border-[#e7e3dc] py-4 md:py-5">
+        <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2" aria-label="Filter artwork by availability">
               {statusOptions.map((option) => {
@@ -98,7 +98,7 @@ export function ArtworkGallery({ artworks }: { artworks: PublicArtwork[] }) {
                     type="button"
                     onClick={() => setActiveCategory(category)}
                     aria-pressed={activeCategory === category}
-                    className={`rounded-full border px-3 py-2 text-[9px] uppercase tracking-[.11em] transition-colors ${
+                    className={`rounded-full border px-3.5 py-2 text-[9px] uppercase tracking-[.11em] transition-colors ${
                       activeCategory === category
                         ? "border-[#c9b59e] bg-[#eee9e1] text-[#514b43]"
                         : "border-transparent text-[#8a857c] hover:border-[#d9d5cc] hover:text-[#242320]"
@@ -114,7 +114,7 @@ export function ArtworkGallery({ artworks }: { artworks: PublicArtwork[] }) {
       </div>
 
       {visibleArtworks.length ? (
-        <div className="mt-10 grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
           {visibleArtworks.map((artwork) => {
             const primaryImage = [...artwork.artwork_images].sort(
               (a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order,
