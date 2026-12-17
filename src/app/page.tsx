@@ -78,29 +78,19 @@ export default async function Home() {
     <div>
       <FeaturedArtworkHero artworks={featured} />
 
-      <section className="border-y border-[#e8e5de] py-5 md:py-6">
-        <div className="container flex flex-wrap items-center justify-between gap-4">
-          <p className="eyebrow">A visual practice rooted in curiosity</p>
-          <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#77736d]">Wakiso · Uganda · Working worldwide</p>
-        </div>
-      </section>
-
       <section className="container py-16 md:py-20">
         <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p className="eyebrow mb-3">Browse the practice</p>
-            <h2 className="display text-5xl md:text-6xl">Explore collections</h2>
-          </div>
+          <h2 className="display text-5xl md:text-6xl">Collections</h2>
           <Link
             href="/collections"
-            className="inline-flex border-b border-[#c9c5bc] pb-1 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:border-[#9c8062] hover:text-[#9c8062]"
+            className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#77736d] transition hover:text-[#242320]"
           >
-            All collections
+            View all
           </Link>
         </div>
         {collections.length ? (
           <div className="grid gap-6 md:grid-cols-3 md:gap-7">
-            {collections.map((collection, index) => (
+            {collections.map((collection) => (
               <Link
                 href={"/collections/" + collection.slug}
                 key={collection.id}
@@ -120,9 +110,6 @@ export default async function Home() {
                       <span className="serif text-3xl">{collection.title}</span>
                     </div>
                   )}
-                  <span className="absolute bottom-4 left-4 bg-[#f7f6f2]/92 px-3 py-2 text-[9px] uppercase tracking-[.14em]">
-                    Collection 0{index + 1}
-                  </span>
                 </div>
                 <div className="mt-4">
                   <h3 className="serif text-2xl transition-colors group-hover:text-[#9c8062]">
@@ -147,15 +134,12 @@ export default async function Home() {
       <section className="bg-[#eeece6] py-16 md:py-20">
         <div className="container">
           <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <p className="eyebrow mb-3">A selection from the portfolio</p>
-              <h2 className="display text-5xl md:text-6xl">Selected works</h2>
-            </div>
+            <h2 className="display text-5xl md:text-6xl">Selected works</h2>
             <Link
               href="/artwork"
-              className="inline-flex border-b border-[#c9c5bc] pb-1 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:border-[#9c8062] hover:text-[#9c8062]"
+              className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#77736d] transition hover:text-[#242320]"
             >
-              View all works
+              View all
             </Link>
           </div>
           {selectedWorks.length ? (
@@ -172,47 +156,92 @@ export default async function Home() {
         </div>
       </section>
 
-      {(selectedProjects.length > 0 || (clientData ?? []).length > 0) && <section className="container py-16 md:py-20">
-        {selectedProjects.length > 0 && <div>
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
+      {(selectedProjects.length > 0 || (clientData ?? []).length > 0) && (
+        <section className="container py-16 md:py-20">
+          {selectedProjects.length > 0 && (
             <div>
-              <p className="eyebrow mb-3">Commissions & collaborations</p>
-              <h2 className="display text-5xl md:text-6xl">Selected projects</h2>
-            </div>
-            <Link href="/projects" className="inline-flex border-b border-[#c9c5bc] pb-1 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:border-[#9c8062] hover:text-[#9c8062]">Explore projects</Link>
-          </div>
-          <div className="space-y-14 md:space-y-18">
-            {selectedProjects.map((project, index) => {
-              const reversed = index % 2 === 1;
-              return (
-                <Link key={project.id} href={"/projects/" + project.slug} className="group grid gap-6 md:grid-cols-12 md:items-center md:gap-10">
-                  <div className={`relative aspect-[16/10] overflow-hidden bg-[#e8e5de] md:col-span-7 ${reversed ? "md:col-start-6 md:row-start-1" : "md:col-start-1"}`}>
-                    {project.image && <Image src={project.image} alt={project.title + " — selected project by Okecha Willy"} fill sizes="(min-width:768px) 60vw,100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]"/>}
-                  </div>
-                  <div className={`max-w-lg py-2 md:col-span-5 ${reversed ? "md:col-start-1 md:row-start-1 md:pl-4" : "md:col-start-8 md:pl-2"}`}>
-                    <p className="eyebrow">{project.project_type || "Selected project"}{project.clientName ? " · " + project.clientName : ""}</p>
-                    <h3 className="display mt-4 text-4xl leading-tight transition-colors group-hover:text-[#8e745b] md:text-5xl">{project.title}</h3>
-                    {project.summary && <p className="mt-5 text-sm leading-7 text-[#77736d]">{project.summary}</p>}
-                    <p className="mt-7 inline-flex border-b border-[#dedad2] pb-1 text-[9px] font-semibold uppercase tracking-[.14em] transition-colors group-hover:border-[#9c8062]">View project</p>
-                  </div>
+              <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
+                <h2 className="display text-5xl md:text-6xl">Projects</h2>
+                <Link
+                  href="/projects"
+                  className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#77736d] transition hover:text-[#242320]"
+                >
+                  View all
                 </Link>
-              );
-            })}
-          </div>
-        </div>}
-        {(clientData ?? []).length > 0 && <div className="mt-14 border-t border-[#e7e3dc] pt-8 md:mt-16">
-          <p className="eyebrow">Selected clients & collaborators</p>
-          <div className="mt-7 flex flex-wrap items-center justify-start gap-x-12 gap-y-8 md:gap-x-16">
-            {(clientData ?? []).map(client => (
-              <div key={client.id} className="flex min-h-14 items-center justify-center">
-                {client.logo_path
-                  ? <Image src={supabase.storage.from("artwork-images").getPublicUrl(client.logo_path).data.publicUrl} alt={client.name + " logo"} width={160} height={68} className="max-h-14 w-auto max-w-[160px] object-contain grayscale opacity-75"/>
-                  : <span className="serif text-lg text-[#77736d]">{client.name}</span>}
               </div>
-            ))}
-          </div>
-        </div>}
-      </section>}
+              <div className="space-y-14 md:space-y-16">
+                {selectedProjects.map((project, index) => {
+                  const reversed = index % 2 === 1;
+                  return (
+                    <Link
+                      key={project.id}
+                      href={"/projects/" + project.slug}
+                      className="group grid gap-6 md:grid-cols-12 md:items-center md:gap-10"
+                    >
+                      <div
+                        className={`relative aspect-[16/10] overflow-hidden bg-[#e8e5de] md:col-span-7 ${
+                          reversed ? "md:col-start-6 md:row-start-1" : "md:col-start-1"
+                        }`}
+                      >
+                        {project.image && (
+                          <Image
+                            src={project.image}
+                            alt={project.title + " — project by Okecha Willy"}
+                            fill
+                            sizes="(min-width:768px) 60vw,100vw"
+                            className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                          />
+                        )}
+                      </div>
+                      <div
+                        className={`max-w-lg py-2 md:col-span-5 ${
+                          reversed ? "md:col-start-1 md:row-start-1 md:pl-4" : "md:col-start-8 md:pl-2"
+                        }`}
+                      >
+                        {(project.project_type || project.clientName) && (
+                          <p className="text-[10px] uppercase tracking-[.14em] text-[#8a857c]">
+                            {[project.project_type, project.clientName].filter(Boolean).join(" · ")}
+                          </p>
+                        )}
+                        <h3 className="display mt-3 text-4xl leading-tight transition-colors group-hover:text-[#8e745b] md:text-5xl">
+                          {project.title}
+                        </h3>
+                        {project.summary && (
+                          <p className="mt-5 text-sm leading-7 text-[#77736d]">{project.summary}</p>
+                        )}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {(clientData ?? []).length > 0 && (
+            <div className={`border-t border-[#e7e3dc] pt-8 ${selectedProjects.length > 0 ? "mt-14 md:mt-16" : ""}`}>
+              <p className="text-[10px] uppercase tracking-[.14em] text-[#8a857c]">Selected clients</p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-12 gap-y-8 md:gap-x-16">
+                {(clientData ?? []).map((client) => (
+                  <div key={client.id} className="flex min-h-12 items-center justify-center">
+                    {client.logo_path ? (
+                      <Image
+                        src={supabase.storage.from("artwork-images").getPublicUrl(client.logo_path).data.publicUrl}
+                        alt={client.name + " logo"}
+                        width={160}
+                        height={68}
+                        className="max-h-12 w-auto max-w-[140px] object-contain opacity-70 grayscale"
+                      />
+                    ) : (
+                      <span className="serif text-lg text-[#77736d]">{client.name}</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
       <section className="container grid gap-12 py-16 md:grid-cols-2 md:items-center md:py-20">
         <div className="relative flex aspect-[4/4.2] items-end overflow-hidden bg-[#e9e5dc] p-8 md:p-12">
           {aboutArtwork?.image && (
@@ -224,54 +253,41 @@ export default async function Home() {
               className="object-cover"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#171613]/80 via-[#171613]/15 to-transparent" />
-          <div className="absolute right-8 top-8 text-[10px] uppercase tracking-[.16em] text-white/85">
-            Artist · Observer · Maker
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#171613]/75 via-[#171613]/15 to-transparent" />
           <div className="relative z-10 text-[#f7f6f2]">
-            <p className="eyebrow !text-[#e2cdb3]">Okecha Willy · Uganda</p>
-            <p className="display mt-5 max-w-sm text-5xl leading-[1.05] md:text-6xl">
-              Art, memory
-              <br />
-              and the world
-              <br />
-              <span className="font-semibold text-[#e2cdb3]">around us.</span>
+            <p className="display max-w-sm text-5xl leading-[1.05] md:text-6xl">
+              Art, memory<br />and the world<br />
+              <span className="text-[#e2cdb3]">around us.</span>
             </p>
           </div>
         </div>
         <div className="max-w-lg md:pl-5">
-          <p className="eyebrow mb-4">A little about the artist</p>
           <h2 className="display text-5xl md:text-6xl">
-            Making sense
-            <br />
-            of the world.
+            Making sense<br />of the world.
           </h2>
           <p className="mt-7 text-sm leading-7 text-[#77736d]">
             My practice moves between observation, storytelling and experimentation. I am interested in the ways art can hold memory, question belief and open up new ways of seeing the world around us.
           </p>
           <Link
             href="/about"
-            className="mt-8 inline-flex border-b border-[#242320] pb-1 text-[10px] font-semibold uppercase tracking-[.14em] transition-colors hover:border-[#9c8062] hover:text-[#9c8062]"
+            className="mt-8 inline-flex text-[10px] font-semibold uppercase tracking-[.14em] text-[#77736d] transition hover:text-[#242320]"
           >
-            Read my story
+            About the artist
           </Link>
         </div>
       </section>
 
       <section className="container pb-16 md:pb-20">
-        <div className="relative overflow-hidden bg-[#242320] px-8 py-16 text-center text-[#f7f6f2] md:px-20 md:py-20">
-          <span className="absolute left-8 top-8 h-10 w-10 border-l border-t border-[#766a5c]" />
-          <span className="absolute bottom-8 right-8 h-10 w-10 border-b border-r border-[#766a5c]" />
-          <p className="eyebrow !text-[#c6b49e]">Commissions · Collaborations · Enquiries</p>
-          <h2 className="display mx-auto mt-5 max-w-2xl text-5xl md:text-6xl">
+        <div className="bg-[#242320] px-8 py-16 text-center text-[#f7f6f2] md:px-20 md:py-20">
+          <h2 className="display mx-auto max-w-2xl text-5xl md:text-6xl">
             Let’s make room for a conversation.
           </h2>
           <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-[#c5c1b9]">
-            Interested in an original work, a commission or a creative collaboration? I would love to hear from you.
+            Interested in an original work, a commission or a creative collaboration?
           </p>
           <Link
             href="/contact"
-            className="mt-8 inline-flex rounded-full bg-[#f7f6f2] px-7 py-4 text-[10px] font-semibold uppercase tracking-[.15em] !text-[#242320] transition-colors hover:bg-[#c6b49e] hover:!text-[#242320]"
+            className="mt-8 inline-flex bg-[#f7f6f2] px-7 py-4 text-[10px] font-semibold uppercase tracking-[.15em] !text-[#242320] transition hover:bg-[#c6b49e]"
           >
             Get in touch
           </Link>
