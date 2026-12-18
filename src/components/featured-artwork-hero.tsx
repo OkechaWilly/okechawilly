@@ -32,20 +32,20 @@ export function FeaturedArtworkHero({ artworks }: { artworks: FeaturedArtwork[] 
 
   if (!activeArtwork) {
     return (
-      <section className="container grid items-center gap-10 pb-16 pt-10 md:min-h-[640px] md:grid-cols-[.9fr_1.1fr] md:gap-16 md:pb-20 md:pt-16">
+      <section className="container grid items-center gap-8 pb-12 pt-8 md:min-h-[640px] md:grid-cols-[.9fr_1.1fr] md:gap-16 md:pb-20 md:pt-16">
         <div>
-          <p className="eyebrow mb-6">Independent artist · Uganda</p>
-          <h1 className="display max-w-[620px] text-[clamp(52px,7vw,92px)]">
+          <p className="eyebrow mb-5">Independent artist · Uganda</p>
+          <h1 className="display max-w-[620px] text-[clamp(44px,11vw,92px)]">
             Art that<br />
             <span className="text-[#9c8062]">holds</span> a story.
           </h1>
-          <p className="mt-7 max-w-md text-[15px] leading-7 text-[#77736d]">
+          <p className="mt-5 max-w-md text-[15px] leading-7 text-[#77736d] md:mt-7">
             Exploring identity, spirituality, culture and the human experience through painting and visual storytelling.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-5">
+          <div className="mt-7 flex flex-wrap items-center gap-4 md:mt-9 md:gap-5">
             <Link
               href="/artwork"
-              className="inline-flex items-center gap-3 bg-[#242320] px-7 py-4 text-[10px] font-semibold uppercase tracking-[.15em] !text-[#f7f6f2] transition hover:bg-[#9c8062]"
+              className="inline-flex items-center gap-3 bg-[#242320] px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[.15em] !text-[#f7f6f2] transition hover:bg-[#9c8062] md:px-7 md:py-4"
             >
               Explore artwork
             </Link>
@@ -63,20 +63,20 @@ export function FeaturedArtworkHero({ artworks }: { artworks: FeaturedArtwork[] 
   }
 
   return (
-    <section className="container grid items-center gap-10 pb-16 pt-10 md:min-h-[640px] md:grid-cols-[.9fr_1.1fr] md:gap-16 md:pb-20 md:pt-16">
+    <section className="container grid items-center gap-8 pb-12 pt-8 md:min-h-[640px] md:grid-cols-[.9fr_1.1fr] md:gap-16 md:pb-20 md:pt-16">
       <div className="order-2 md:order-1">
-        <p className="eyebrow mb-6">Independent artist · Uganda</p>
-        <h1 className="display max-w-[620px] text-[clamp(52px,7vw,92px)]">
+        <p className="eyebrow mb-5">Independent artist · Uganda</p>
+        <h1 className="display max-w-[620px] text-[clamp(44px,11vw,92px)]">
           Art that<br />
           <em className="text-[#9c8062]">holds</em> a story.
         </h1>
-        <p className="mt-7 max-w-md text-[15px] leading-7 text-[#77736d]">
+        <p className="mt-5 max-w-md text-[15px] leading-7 text-[#77736d] md:mt-7">
           Exploring identity, spirituality, culture and the human experience through painting and visual storytelling.
         </p>
-        <div className="mt-9 flex flex-wrap items-center gap-5">
+        <div className="mt-7 flex flex-wrap items-center gap-4 md:mt-9 md:gap-5">
           <Link
             href="/artwork"
-            className="inline-flex items-center gap-3 bg-[#242320] px-7 py-4 text-[10px] font-semibold uppercase tracking-[.15em] !text-[#f7f6f2] transition hover:bg-[#9c8062]"
+            className="inline-flex items-center gap-3 bg-[#242320] px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[.15em] !text-[#f7f6f2] transition hover:bg-[#9c8062] md:px-7 md:py-4"
           >
             Explore artwork
           </Link>
@@ -126,11 +126,11 @@ export function FeaturedArtworkHero({ artworks }: { artworks: FeaturedArtwork[] 
               animate={{ opacity: 1, y: 0 }}
               exit={reduceMotion ? undefined : { opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.25 }}
-              className="absolute bottom-0 left-0 max-w-[90%] bg-[#f7f6f2]/95 px-4 py-3 backdrop-blur-[2px] md:bottom-4 md:left-4 md:px-5 md:py-3.5"
+              className="absolute bottom-0 left-0 max-w-[88%] bg-[#f7f6f2]/95 px-3.5 py-2.5 backdrop-blur-[2px] md:bottom-4 md:left-4 md:px-5 md:py-3.5"
             >
               <Link
                 href={"/artwork/" + activeArtwork.slug}
-                className="serif block text-lg transition-colors hover:text-[#9c8062] md:text-xl"
+                className="serif block text-base transition-colors hover:text-[#9c8062] md:text-xl"
               >
                 {activeArtwork.title}
               </Link>
@@ -139,7 +139,7 @@ export function FeaturedArtworkHero({ artworks }: { artworks: FeaturedArtwork[] 
         </div>
 
         {count > 1 && (
-          <div className="mt-6 flex items-center gap-2 md:mt-8" aria-label="Featured artwork controls">
+          <div className="mt-5 flex items-center gap-2 md:mt-8" aria-label="Featured artwork controls">
             {artworks.map((artwork, index) => (
               <button
                 key={artwork.slug}

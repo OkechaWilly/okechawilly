@@ -19,8 +19,6 @@ export function SiteHeader() {
   const darkHeader = ["/artwork", "/collections", "/shop", "/prints", "/journal"].includes(pathname);
   const [scrolled, setScrolled] = useState(false);
 
-  // On pages with a banner the header floats over the picture at the top of the page, then turns
-  // into a solid bar once the visitor scrolls (or opens the mobile menu) so it stays readable.
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
     update();
@@ -28,6 +26,8 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", update);
   }, [pathname]);
 
+  // Note: artwork/collections no longer use full dark banners on every view,
+  // but keep the existing path-based behavior for pages that still rely on it.
   const overOverlay = darkHeader && !scrolled && !menuOpen;
   const headerStyle = !darkHeader
     ? "border-[#e8e5de] bg-[#f7f6f2]/95 text-[#242320] backdrop-blur"
@@ -47,14 +47,22 @@ export function SiteHeader() {
           className={`pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#171614]/70 via-[#171614]/35 to-transparent transition-opacity duration-300 ${overOverlay ? "opacity-100" : "opacity-0"}`}
         />
       )}
-      <div className="container flex h-[76px] items-center justify-between gap-3 sm:gap-4">
-        <Link href="/" onClick={closeMenu} className="serif shrink-0 text-[21px] tracking-[-.04em] max-[359px]:text-[19px] sm:text-[25px]">
+      <div className="container flex h-[64px] items-center justify-between gap-3 sm:h-[76px] sm:gap-4">
+        <Link
+          href="/"
+          onClick={closeMenu}
+          className="serif shrink-0 text-[20px] tracking-[-.04em] sm:text-[25px]"
+        >
           Okecha Willy<span className="text-[#9c8062]">.</span>
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-9 text-[11px] uppercase tracking-[.13em] lg:flex">
           {navigation.map((item) => (
-            <Link key={item.href} href={item.href} className={`transition-colors hover:text-[#d0aa83] ${darkHeader ? "text-[#f7f6f2]" : "text-[#242320]"}`}>
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`transition-colors hover:text-[#d0aa83] ${darkHeader ? "text-[#f7f6f2]" : "text-[#242320]"}`}
+            >
               {item.label}
             </Link>
           ))}
@@ -64,7 +72,7 @@ export function SiteHeader() {
           <Link
             href="/contact"
             onClick={closeMenu}
-            className={`rounded-full border px-3 py-3 text-[9px] font-semibold uppercase tracking-[.12em] transition-colors sm:px-5 sm:text-[10px] sm:tracking-[.14em] ${darkHeader ? "border-white/60 text-[#f7f6f2] hover:bg-[#f7f6f2] hover:!text-[#242320]" : "border-[#242320] text-[#242320] hover:bg-[#242320] hover:!text-[#f7f6f2]"}`}
+            className={`rounded-full border px-3 py-2.5 text-[9px] font-semibold uppercase tracking-[.12em] transition-colors sm:px-5 sm:py-3 sm:text-[10px] sm:tracking-[.14em] ${darkHeader ? "border-white/60 text-[#f7f6f2] hover:bg-[#f7f6f2] hover:!text-[#242320]" : "border-[#242320] text-[#242320] hover:bg-[#242320] hover:!text-[#f7f6f2]"}`}
           >
             <span className="sm:hidden">Contact</span>
             <span className="hidden sm:inline">Get in touch</span>
@@ -72,12 +80,12 @@ export function SiteHeader() {
 
           <button
             type="button"
-            className={`flex h-11 items-center gap-2 border px-3 text-[10px] uppercase tracking-[.12em] lg:hidden ${darkHeader ? "border-white/30 text-[#f7f6f2]" : "border-[#e8e5de] text-[#242320]"}`}
+            className={`flex h-10 items-center gap-2 border px-3 text-[10px] uppercase tracking-[.12em] lg:hidden ${darkHeader ? "border-white/30 text-[#f7f6f2]" : "border-[#e8e5de] text-[#242320]"}`}
             aria-expanded={menuOpen}
             aria-controls="mobile-site-navigation"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            <span className="max-[359px]:sr-only">{menuOpen ? "Close" : "Menu"}</span>
+            <span>{menuOpen ? "Close" : "Menu"}</span>
             <span aria-hidden="true" className="text-sm">{menuOpen ? "×" : "＋"}</span>
           </button>
         </div>
@@ -87,18 +95,17 @@ export function SiteHeader() {
         <nav
           id="mobile-site-navigation"
           aria-label="Mobile navigation"
-          className={`border-t px-6 py-5 lg:hidden ${darkHeader ? "border-white/10 bg-[#242320] text-[#f7f6f2]" : "border-[#e8e5de] bg-[#f7f6f2] text-[#242320]"}`}
+          className={`border-t px-4 py-4 lg:hidden ${darkHeader ? "border-white/10 bg-[#242320] text-[#f7f6f2]" : "border-[#e8e5de] bg-[#f7f6f2] text-[#242320]"}`}
         >
           <div className="container flex flex-col">
-            {navigation.map((item, index) => (
+            {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={closeMenu}
-                className={`flex items-center justify-between border-b py-4 text-[12px] uppercase tracking-[.14em] transition-colors hover:text-[#d0aa83] ${darkHeader ? "border-white/10" : "border-[#e8e5de]"}`}
+                className={`border-b py-3.5 text-[12px] uppercase tracking-[.14em] transition-colors hover:text-[#d0aa83] ${darkHeader ? "border-white/10" : "border-[#e8e5de]"}`}
               >
-                <span>{item.label}</span>
-                <span aria-hidden="true" className="text-[#9c8062]">0{index + 1}</span>
+                {item.label}
               </Link>
             ))}
           </div>
@@ -113,16 +120,16 @@ export function SiteFooter() {
   const compactTop = pathname === "/contact";
 
   return (
-    <footer className={`${compactTop ? "mt-0" : "mt-24"} border-t border-white/10 bg-[#242320] text-[#f7f6f2]`}>
-      <div className="container grid gap-10 py-14 md:grid-cols-3">
+    <footer className={`${compactTop ? "mt-0" : "mt-16 md:mt-24"} border-t border-white/10 bg-[#242320] text-[#f7f6f2]`}>
+      <div className="container grid gap-10 py-12 md:grid-cols-3 md:py-14">
         <div>
-          <div className="serif text-3xl">Okecha Willy.</div>
+          <div className="serif text-2xl md:text-3xl">Okecha Willy.</div>
           <p className="mt-3 max-w-xs text-sm leading-6 text-[#c2bdb4]">
             An independent Ugandan artist exploring identity, spirituality, culture and the human experience through visual art.
           </p>
         </div>
         <div>
-          <p className="eyebrow !text-[#c2a17d]">Explore</p>
+          <p className="text-[10px] uppercase tracking-[.14em] text-[#c2a17d]">Explore</p>
           <div className="mt-4 flex flex-col gap-3 text-sm text-[#e1ddd6] [&_a]:transition-colors [&_a:hover]:text-[#c2a17d]">
             <Link href="/artwork">Artwork</Link>
             <Link href="/shop">Shop</Link>
@@ -134,7 +141,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div>
-          <p className="eyebrow !text-[#c2a17d]">Studio</p>
+          <p className="text-[10px] uppercase tracking-[.14em] text-[#c2a17d]">Studio</p>
           <p className="mt-4 text-sm leading-6 text-[#77736d]">
             Based in Wakiso, Uganda<br />
             Working locally and internationally.

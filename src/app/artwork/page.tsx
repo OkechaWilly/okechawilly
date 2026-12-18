@@ -28,15 +28,15 @@ export default async function Artwork() {
   });
 
   return (
-    <main className="container pb-20 pt-14 md:pb-28 md:pt-20">
+    <main className="container pb-16 pt-10 md:pb-28 md:pt-20">
       <header className="max-w-2xl">
-        <h1 className="display text-5xl md:text-6xl lg:text-7xl">Artwork</h1>
-        <p className="mt-5 text-sm leading-7 text-[#77736d]">
+        <h1 className="display text-4xl md:text-6xl lg:text-7xl">Artwork</h1>
+        <p className="mt-4 text-sm leading-7 text-[#77736d] md:mt-5">
           Paintings, visual studies and ongoing explorations from the studio.
         </p>
       </header>
 
-      <div className="mt-12 md:mt-16">
+      <div className="mt-10 md:mt-16">
         {error ? (
           <p className="border border-[#d9b7a9] bg-[#fbf2ee] p-5 text-sm text-[#8b4937]">
             The artwork catalogue is temporarily unavailable. Please check back shortly.

@@ -31,16 +31,16 @@ export default async function Collections() {
   }));
 
   return (
-    <main className="container pb-20 pt-14 md:pb-28 md:pt-20">
+    <main className="container pb-16 pt-10 md:pb-28 md:pt-20">
       <header className="max-w-2xl">
-        <h1 className="display text-5xl md:text-6xl lg:text-7xl">Collections</h1>
-        <p className="mt-5 text-sm leading-7 text-[#77736d]">
+        <h1 className="display text-4xl md:text-6xl lg:text-7xl">Collections</h1>
+        <p className="mt-4 text-sm leading-7 text-[#77736d] md:mt-5">
           Selected bodies of work gathered around ideas, observations and recurring themes.
         </p>
       </header>
 
       {collections.length ? (
-        <div className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
           {collections.map((collection) => (
             <Link key={collection.id} href={"/collections/" + collection.slug} className="group block">
               <div className="image-hover relative aspect-[4/5] overflow-hidden bg-[#e7e2d9]">
@@ -59,7 +59,7 @@ export default async function Collections() {
                 )}
               </div>
               <div className="mt-4">
-                <h2 className="serif text-2xl transition-colors group-hover:text-[#9c8062]">
+                <h2 className="serif text-xl transition-colors group-hover:text-[#9c8062] md:text-2xl">
                   {collection.title}
                 </h2>
                 {collection.artworkCount > 0 && (
@@ -77,7 +77,7 @@ export default async function Collections() {
           ))}
         </div>
       ) : (
-        <div className="mt-16 py-16 text-center">
+        <div className="mt-14 py-14 text-center md:mt-16">
           <p className="serif text-2xl text-[#77736d]">Collections will appear here as they are published.</p>
           <Link
             href="/artwork"

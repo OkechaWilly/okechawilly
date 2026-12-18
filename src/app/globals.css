@@ -10,7 +10,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 body {
   margin: 0;
   background: var(--paper);
@@ -35,7 +35,10 @@ button:disabled { cursor: not-allowed; }
   text-transform: uppercase;
   color: var(--muted);
 }
-.container { width: min(1280px, calc(100% - 64px)); margin-inline: auto; }
+.container {
+  width: min(1280px, calc(100% - 48px));
+  margin-inline: auto;
+}
 .display {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
@@ -50,9 +53,16 @@ button:disabled { cursor: not-allowed; }
 }
 input, select, textarea { max-width: 100%; }
 img { color: transparent; }
+
 @media (max-width: 700px) {
-  .container { width: calc(100% - 32px); }
+  .container {
+    width: calc(100% - 28px);
+  }
+  html {
+    scroll-padding-top: 5rem;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
